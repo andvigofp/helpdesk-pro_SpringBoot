@@ -41,7 +41,21 @@ public class ConfiguracionSeguridad {
                         .requestMatchers(
                                 "/api/auth/login",
                                 "/api/auth/registro",
-                                "/api/catalogos/**")
+                                "/api/auth/recuperar-contrasena",
+                                "/api/auth/restablecer-contrasena",
+                                "/api/catalogos/**",
+
+                                // Página de error de Spring Boot: si no se permite,
+                                // cualquier excepción (400/500) se convierte en un 401
+                                // "Debes iniciar sesión con un token JWT válido"
+                                "/error",
+
+                                // Swagger
+                                "/swagger-ui/**",
+                                "/swagger-ui.html",
+                                "/api-helpdesk-pro",
+                                "/api-helpdesk-pro/**",
+                                "/v3/api-docs/**")
                         .permitAll()
 
                         // Gestión de usuarios: solo administrador
